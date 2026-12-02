@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkedIn carousels: Market Trends and Multi-Property View · Akos Tajnel</title>
+<meta name="description" content="Two LinkedIn carousels I made at PriceHubble: the new Market Trends in Property Advisor, and the new Multi-Property View.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #1c2430; --muted: #5a6573; --line: #e3e8ef; --bg: #f4f6fa; --r: 14px; --navy: #003875; --blue: #014efb; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .band { background: radial-gradient(120% 140% at 100% 0%, #0a4fb8 0%, var(--navy) 55%, #002a5a 100%); color: #fff; padding: 0 0 56px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
+  .topbar img { height: 36px; width: auto; display: block; }
+  .back { font-size: 14px; color: rgba(255,255,255,.75); text-decoration: none; }
+  .back:hover { color: #fff; }
+  .kicker { margin: 40px 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8db4ff; }
+  h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
+  .intro { max-width: 680px; margin: 0 0 12px; font-size: 17px; color: rgba(255,255,255,.85); }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .jump a { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; text-decoration: none; }
+  .jump a:hover { background: rgba(255,255,255,.18); }
+  section { padding: 48px 0 8px; }
+  section + section { border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 6px; font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; color: var(--navy); }
+  .meta { margin: 0 0 18px; font-size: 15px; color: var(--muted); }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; }
+  .btn:hover { background: #0040d6; }
+  .slides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 28px 0 40px; padding: 0; list-style: none; counter-reset: s; }
+  .slides li { counter-increment: s; }
+  .slides li::before { content: counter(s, decimal-leading-zero); display: block; margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--muted); }
+  .slides img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1350; border-radius: var(--r); border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,56,117,.10); background: #fff; }
+  footer { padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  .slides.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .slides, .slides.four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+</style>
+</head>
+<body>
+  <header class="band">
+    <div class="wrap">
+      <div class="topbar"><img src="logo-white.png" alt="PriceHubble"><a class="back" href="https://akostajnel.com/#work">← Back to akostajnel.com</a></div>
+      <p class="kicker">At PriceHubble · LinkedIn carousels</p>
+      <h1>Market Trends and Multi-Property View</h1>
+      <p class="intro">Two LinkedIn carousels I made at PriceHubble to launch new features to existing clients: one benefit per slide, with the real screen that proves it.</p>
+      <ul class="jump"><li><a href="#market-trends">New Market Trends in Property Advisor · 4 slides</a></li><li><a href="#multi-property">New Multi-Property View · 6 slides</a></li></ul>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="market-trends">
+      <h2>New Market Trends in Property Advisor</h2>
+      <p class="meta">4 slides · 1080 × 1350</p>
+      <a class="btn" href="market-trends/market-trends-carousel.pdf" download>Download the PDF</a>
+      <ol class="slides four">
+        <li><img src="market-trends/01.jpg" alt="Now available: New Market Trends in Property Advisor" loading="lazy"></li>
+        <li><img src="market-trends/02.jpg" alt="Every competing listing in one view: new positioning tab" loading="lazy"></li>
+        <li><img src="market-trends/03.jpg" alt="When the price feels ambitious, show them where it really sits: current property valuation shown on charts" loading="lazy"></li>
+        <li><img src="market-trends/04.jpg" alt="Try it now: available directly in Property Advisor" loading="lazy"></li>
+      </ol>
+    </section>
+    <section id="multi-property">
+      <h2>New Multi-Property View</h2>
+      <p class="meta">6 slides · 1080 × 1350</p>
+      <a class="btn" href="multi-property/multi-property-view-carousel.pdf" download>Download the PDF</a>
+      <ol class="slides">
+        <li><img src="multi-property/01.jpg" alt="A landlord's portfolio is a top source of new business. Do you see all of it?" loading="lazy"></li>
+        <li><img src="multi-property/02.jpg" alt="Now every property is in one place with our new Multi-Property View" loading="lazy"></li>
+        <li><img src="multi-property/03.jpg" alt="Value, rent and yield across the whole portfolio" loading="lazy"></li>
+        <li><img src="multi-property/04.jpg" alt="Every property shows its next opportunity" loading="lazy"></li>
+        <li><img src="multi-property/05.jpg" alt="What you can now spot: remortgage opportunities, value upgrade potential, property risks, purchase and sell intent" loading="lazy"></li>
+        <li><img src="multi-property/06.jpg" alt="Want to know how to turn portfolios into new business?" loading="lazy"></li>
+      </ol>
+    </section>
+  </main>
+  <footer class="wrap">Made at PriceHubble and published on LinkedIn.</footer>
+</body>
+</html>
