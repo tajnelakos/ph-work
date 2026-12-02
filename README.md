@@ -2,7 +2,7 @@
 
 Real work from my role at PriceHubble, shown on my portfolio at [akostajnel.com](https://akostajnel.com/).
 
-It's kept in its own repo, separate from the Seekridge portfolio repo, and served with GitHub Pages at `akostajnel.com/pricehubble-work/`.
+It's kept in its own repo, separate from the Seekridge portfolio repo, and served with GitHub Pages at `akostajnel.com/ph-work/`.
 
 | Folder | What it is |
 |---|---|
