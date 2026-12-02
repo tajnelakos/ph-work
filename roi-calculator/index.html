@@ -8,45 +8,51 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --ink: #121314; --muted: #5c6066; --faint: #8a8e94; --line: #e4e5e7; --bg: #f6f6f4; --r: 14px; --input: #fff7e0; --input-line: #e3b84c; --good: #1d7a46; }
+  :root { --ink: #1c2430; --muted: #5a6573; --faint: #8a94a1; --line: #e3e8ef; --bg: #f4f6fa; --r: 14px; --navy: #003875; --blue: #014efb; --input: #eef3ff; --input-line: #7aa2fd; --good: #014efb; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
   a { color: inherit; }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
-  header { padding: 28px 0 8px; }
-  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
-  .back:hover { color: var(--ink); }
-  .kicker { margin: 40px 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .band { background: radial-gradient(120% 140% at 100% 0%, #0a4fb8 0%, var(--navy) 55%, #002a5a 100%); color: #fff; padding: 0 0 96px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 24px 0; }
+  .topbar img { height: 36px; width: auto; display: block; }
+  .back { font-size: 14px; color: rgba(255,255,255,.75); text-decoration: none; }
+  .back:hover { color: #fff; }
+  .kicker { margin: 40px 0 10px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #8db4ff; }
   h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
-  .intro { max-width: 680px; margin: 0 0 12px; font-size: 17px; color: #2c2f33; }
-  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; padding: 0; list-style: none; }
-  .facts li { padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+  .intro { max-width: 680px; margin: 0 0 12px; font-size: 17px; color: rgba(255,255,255,.85); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+  .facts li { padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.22); font-size: 14px; }
+  main.wrap { margin-top: -64px; }
 
-  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 10px 30px rgba(0,56,117,.08); }
   .key { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font-size: 14px; color: var(--muted); }
   .key i { width: 30px; height: 18px; border-radius: 5px; background: var(--input); border: 1px solid var(--input-line); }
   .btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 500 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }
   .btn:hover { border-color: #c9cbcf; }
-  .btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .btn.dark { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .btn.dark:hover { background: #0040d6; }
 
-  .sheet-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 10px 30px rgba(18,19,20,.06); overflow: hidden; margin: 0 0 64px; }
+  .sheet-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 10px 30px rgba(0,56,117,.08); overflow: hidden; margin: 0 0 48px; }
   table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
   th, td { padding: 11px 16px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
-  th { font-size: 12.5px; font-weight: 600; color: var(--muted); background: #fafaf9; }
-  td.sec { font-weight: 600; width: 22%; }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); background: #f7f9fc; }
+  td.sec { font-weight: 600; width: 22%; color: var(--navy); }
   td.det { width: 34%; }
   td.val, th.val { width: 17%; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; }
   td.nt { width: 27%; font-size: 13px; color: var(--muted); }
   tr.overview td { vertical-align: top; }
   tr.overview td.det { color: #2c2f33; }
-  tr.blank td { height: 14px; padding: 0; background: #fafaf9; }
-  tr.head td { background: #fafaf9; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  tr.blank td { height: 14px; padding: 0; background: #f7f9fc; }
+  tr.head td { background: #f7f9fc; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  tr.res td { background: #f3f7ff; }
+  tr.res td.val { color: var(--navy); }
   tr.res td.val { font-weight: 700; }
-  tr.roi td.val { font-size: 17px; font-weight: 700; color: var(--good); }
+  tr.roi td.val { font-size: 20px; font-weight: 700; color: var(--blue); }
   tr.total td.val { font-weight: 700; color: var(--good); }
 
   .cell { display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 6px; background: var(--input); border: 1px solid var(--input-line); }
-  .cell:focus-within { box-shadow: 0 0 0 3px rgba(227,184,76,.3); }
+  .cell:focus-within { box-shadow: 0 0 0 3px rgba(1,78,251,.2); border-color: var(--blue); }
   .cell span { color: var(--muted); }
   .cell input { width: 84px; border: 0; background: transparent; padding: 0; text-align: right; font: 600 14.5px/1.3 Inter, system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
   .cell input:focus { outline: none; }
@@ -54,7 +60,8 @@
   .nt .cell { padding: 1px 6px; }
   .nt .cell input { font-size: 13px; width: 30px; }
 
-  footer { padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer img { height: 22px; width: auto; }
 
   @media (max-width: 760px) {
     thead, tr.head { display: none; }
@@ -66,19 +73,25 @@
     tr.overview td.det { grid-column: 1 / -1; }
   }
   @media print {
-    header, .tools .btn, footer { display: none; }
+    .back, .tools .btn, footer { display: none; }
+    .band { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding-bottom: 24px; }
+    main.wrap { margin-top: 16px; }
     .cell { background: transparent; border-color: transparent; }
     .sheet-card { box-shadow: none; }
   }
 </style>
 </head>
 <body>
-  <header class="wrap"><a class="back" href="https://akostajnel.com/#work">← Back to akostajnel.com</a></header>
+  <header class="band">
+    <div class="wrap">
+      <div class="topbar"><img src="logo-white.png" alt="PriceHubble"><a class="back" href="https://akostajnel.com/#work">← Back to akostajnel.com</a></div>
+      <p class="kicker">At PriceHubble · Sales enablement</p>
+      <h1>Underwriting Solution (Banking) – Business Case</h1>
+      <p class="intro">An ROI calculator I built at PriceHubble for sales to use with banks. They fill in the client's own numbers together with the client and see what the Underwriting Solution could save them, and what it could add in revenue.</p>
+      <ul class="facts"><li>Banking</li><li>Mortgage underwriting</li><li>Interactive</li></ul>
+    </div>
+  </header>
   <main class="wrap">
-    <p class="kicker">At PriceHubble · Sales enablement</p>
-    <h1>Underwriting Solution (Banking) – Business Case</h1>
-    <p class="intro">An ROI calculator I built at PriceHubble for sales to use with banks. They fill in the client's own numbers together with the client and see what the Underwriting Solution could save them, and what it could add in revenue.</p>
-    <ul class="facts"><li>Banking</li><li>Mortgage underwriting</li><li>Interactive</li></ul>
 
     <div class="tools">
       <span class="key"><i></i>Input cells: change them with the client</span>
@@ -122,7 +135,7 @@
       </table>
     </div>
   </main>
-  <footer class="wrap">Built at PriceHubble. Default figures are the example values from the original business case.</footer>
+  <footer class="wrap"><span>Built at PriceHubble. Default figures are the example values from the original business case.</span><img src="logo-color.png" alt="PriceHubble"></footer>
 
 <script>
 const DEFAULTS = { cost: 1428.57, reduction: 35, loans: 7000, licence: 100000, increase: 1, mortgage: 185000, fee: 0.5, rate: 4.5 };
