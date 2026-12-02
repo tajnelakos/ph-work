@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Underwriting Solution (Banking) – Business Case · Akos Tajnel</title>
+<meta name="description" content="The ROI calculator I built at PriceHubble for the Underwriting Solution: a business case sales fill in with a bank, from cost savings per loan to first-year ROI and additional revenue.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #121314; --muted: #5c6066; --faint: #8a8e94; --line: #e4e5e7; --bg: #f6f6f4; --r: 14px; --input: #fff7e0; --input-line: #e3b84c; --good: #1d7a46; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: var(--bg); line-height: 1.55; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 28px 0 8px; }
+  .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+  .kicker { margin: 40px 0 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  h1 { margin: 0 0 16px; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
+  .intro { max-width: 680px; margin: 0 0 12px; font-size: 17px; color: #2c2f33; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 28px; padding: 0; list-style: none; }
+  .facts li { padding: 6px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; }
+
+  .tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px; }
+  .key { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font-size: 14px; color: var(--muted); }
+  .key i { width: 30px; height: 18px; border-radius: 5px; background: var(--input); border: 1px solid var(--input-line); }
+  .btn { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 500 14px/1 Inter, system-ui, sans-serif; cursor: pointer; }
+  .btn:hover { border-color: #c9cbcf; }
+  .btn.dark { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+  .sheet-card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 10px 30px rgba(18,19,20,.06); overflow: hidden; margin: 0 0 64px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { padding: 11px 16px; text-align: left; vertical-align: middle; border-bottom: 1px solid var(--line); }
+  th { font-size: 12.5px; font-weight: 600; color: var(--muted); background: #fafaf9; }
+  td.sec { font-weight: 600; width: 22%; }
+  td.det { width: 34%; }
+  td.val, th.val { width: 17%; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 500; }
+  td.nt { width: 27%; font-size: 13px; color: var(--muted); }
+  tr.overview td { vertical-align: top; }
+  tr.overview td.det { color: #2c2f33; }
+  tr.blank td { height: 14px; padding: 0; background: #fafaf9; }
+  tr.head td { background: #fafaf9; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  tr.res td.val { font-weight: 700; }
+  tr.roi td.val { font-size: 17px; font-weight: 700; color: var(--good); }
+  tr.total td.val { font-weight: 700; color: var(--good); }
+
+  .cell { display: inline-flex; align-items: center; gap: 2px; padding: 4px 8px; border-radius: 6px; background: var(--input); border: 1px solid var(--input-line); }
+  .cell:focus-within { box-shadow: 0 0 0 3px rgba(227,184,76,.3); }
+  .cell span { color: var(--muted); }
+  .cell input { width: 84px; border: 0; background: transparent; padding: 0; text-align: right; font: 600 14.5px/1.3 Inter, system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .cell input:focus { outline: none; }
+  .cell.pct input { width: 38px; }
+  .nt .cell { padding: 1px 6px; }
+  .nt .cell input { font-size: 13px; width: 30px; }
+
+  footer { padding: 24px 0 48px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
+  @media (max-width: 760px) {
+    thead, tr.head { display: none; }
+    tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
+    td { border: 0; width: auto !important; padding: 6px 16px; }
+    td.sec { grid-column: 1 / -1; padding-top: 12px; }
+    td.sec:empty, td.nt:empty, td.det:empty { display: none; }
+    td.nt { grid-column: 1 / -1; padding-bottom: 12px; }
+    tr.overview td.det { grid-column: 1 / -1; }
+  }
+  @media print {
+    header, .tools .btn, footer { display: none; }
+    .cell { background: transparent; border-color: transparent; }
+    .sheet-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+  <header class="wrap"><a class="back" href="https://akostajnel.com/#work">← Back to akostajnel.com</a></header>
+  <main class="wrap">
+    <p class="kicker">At PriceHubble · Sales enablement</p>
+    <h1>Underwriting Solution (Banking) – Business Case</h1>
+    <p class="intro">An ROI calculator I built at PriceHubble for sales to use with banks. They fill in the client's own numbers together with the client and see what the Underwriting Solution could save them, and what it could add in revenue.</p>
+    <ul class="facts"><li>Banking</li><li>Mortgage underwriting</li><li>Interactive</li></ul>
+
+    <div class="tools">
+      <span class="key"><i></i>Input cells: change them with the client</span>
+      <button class="btn" type="button" id="reset">Reset</button>
+      <button class="btn dark" type="button" onclick="window.print()">Save as PDF</button>
+    </div>
+
+    <div class="sheet-card">
+      <table>
+        <tbody>
+          <tr class="overview"><td class="sec">Project Overview</td><td class="det" colspan="3">Implement the Underwriting Solution to automate and streamline mortgage underwriting processes, with the goal of reducing manual efforts, speeding up loan approvals, and enhancing risk management.</td></tr>
+          <tr class="overview"><td class="sec"></td><td class="det" colspan="3">Key Features: Automated Property Valuation, Instant Property Risk Assessment, Market Analysis, Energy Performance Insights</td></tr>
+          <tr class="blank"><td colspan="4"></td></tr>
+          <tr class="head"><td>Section</td><td>Details</td><td class="val" style="text-align:right">Formula/Values</td><td>Notes</td></tr>
+          <tr><td class="sec">Cost Saving Assumptions</td><td class="det">New Average Cost per Loan (before solution)</td><td class="val"><span class="cell"><span>£</span><input id="cost" inputmode="decimal" aria-label="New Average Cost per Loan"></span></td><td class="nt"></td></tr>
+          <tr><td class="sec"></td><td class="det">Cost Reduction per Loan</td><td class="val" id="c7"></td><td class="nt">Calculated: <span id="n7"></span> * <span class="cell pct"><input id="reduction" inputmode="decimal" aria-label="Cost reduction percentage"><span>%</span></span></td></tr>
+          <tr><td class="sec"></td><td class="det">Mortgage Loans Processed Annually</td><td class="val"><span class="cell"><input id="loans" inputmode="decimal" aria-label="Mortgage Loans Processed Annually"></span></td><td class="nt"></td></tr>
+          <tr class="res"><td class="sec">Total Annual Savings</td><td class="det"></td><td class="val" id="c9"></td><td class="nt" id="n9"></td></tr>
+          <tr class="blank"><td colspan="4"></td></tr>
+          <tr><td class="sec">Software License Cost vs. Savings</td><td class="det">Annual Software License Cost</td><td class="val"><span class="cell"><span>£</span><input id="licence" inputmode="decimal" aria-label="Annual Software License Cost"></span></td><td class="nt"></td></tr>
+          <tr><td class="sec"></td><td class="det">Annual Savings from Cost Reduction</td><td class="val" id="c13"></td><td class="nt"></td></tr>
+          <tr class="blank"><td colspan="4"></td></tr>
+          <tr class="res"><td class="sec">Net Savings After Software Cost</td><td class="det">Net Savings After Software Cost</td><td class="val" id="c15"></td><td class="nt" id="n15"></td></tr>
+          <tr class="blank"><td colspan="4"></td></tr>
+          <tr class="res roi"><td class="sec">ROI Calculation (First Year)</td><td class="det"></td><td class="val" id="c17"></td><td class="nt">Formula: (Net Savings / Software Cost) * 100</td></tr>
+          <tr class="blank"><td colspan="4"></td></tr>
+          <tr><td class="sec">Additional Potentials</td><td class="det"></td><td class="val"></td><td class="nt"></td></tr>
+          <tr><td class="sec">Revenue Growth Projections</td><td class="det">Increase in Loan Approvals (calculated below)</td><td class="val"></td><td class="nt"></td></tr>
+          <tr><td class="sec"></td><td class="det">Cross-Selling Opportunities</td><td class="val"></td><td class="nt"></td></tr>
+          <tr class="blank"><td colspan="4"></td></tr>
+          <tr><td class="sec">Estimated Additional Revenue (Year 1)</td><td class="det">Increased number of mortgage approvals (calculating with <span id="l25"></span>% increase)</td><td class="val" id="c25"></td><td class="nt">Calculating with <span class="cell pct"><input id="increase" inputmode="decimal" aria-label="Increase in approvals percentage"><span>%</span></span> increase</td></tr>
+          <tr><td class="sec"></td><td class="det">Average Mortgage Value per Customer</td><td class="val"><span class="cell"><span>£</span><input id="mortgage" inputmode="decimal" aria-label="Average Mortgage Value per Customer"></span></td><td class="nt"></td></tr>
+          <tr><td class="sec"></td><td class="det">Origination Fee per Mortgage (<span id="l29"></span>% of mortgage value)</td><td class="val" id="c29"></td><td class="nt"><span class="cell pct"><input id="fee" inputmode="decimal" aria-label="Origination fee percentage"><span>%</span></span> of mortgage value</td></tr>
+          <tr><td class="sec"></td><td class="det">Interest Rate - <span id="l30"></span>%</td><td class="val"><span class="cell pct"><input id="rate" inputmode="decimal" aria-label="Interest rate"><span>%</span></span></td><td class="nt"></td></tr>
+          <tr><td class="sec"></td><td class="det">Interest Revenue per Mortgage (1 year) - <span id="l31"></span>% of average mortgage value</td><td class="val" id="c31"></td><td class="nt"><span id="n31"></span>% of average mortgage value</td></tr>
+          <tr class="blank"><td colspan="4"></td></tr>
+          <tr><td class="sec"></td><td class="det">Total Origination Fee Revenue</td><td class="val" id="c33"></td><td class="nt"></td></tr>
+          <tr><td class="sec"></td><td class="det">Total Interest Rate Revenue</td><td class="val" id="c34"></td><td class="nt"></td></tr>
+          <tr class="total"><td class="sec"></td><td class="det">Total Revenue (Origination + Interest)</td><td class="val" id="c35"></td><td class="nt"></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="wrap">Built at PriceHubble. Default figures are the example values from the original business case.</footer>
+
+<script>
+const DEFAULTS = { cost: 1428.57, reduction: 35, loans: 7000, licence: 100000, increase: 1, mortgage: 185000, fee: 0.5, rate: 4.5 };
+const SHOW = { cost: 0, loans: 0, licence: 0, mortgage: 0, reduction: null, increase: null, fee: null, rate: 2 };
+const $ = id => document.getElementById(id);
+const raw = {};
+const grp = (x, d = 0) => x.toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
+const places = v => (v % 1 ? Math.min(2, (String(v).split(".")[1] || "").length) : 0);
+const gbp = x => (x < 0 ? "-" : "") + "£" + grp(Math.round(Math.abs(x)));
+const short = x => { const a = Math.abs(x); return (x < 0 ? "-" : "") + (a >= 1e6 ? "£" + grp(a / 1e6, a % 1e5 ? 2 : a % 1e6 ? 1 : 0) + "M" : "£" + grp(Math.round(a))); };
+const pct = v => grp(v, places(v));
+
+function show(id) {
+  const v = raw[id], d = SHOW[id];
+  $(id).value = d === null ? grp(v, places(v)) : grp(v, d);
+}
+function read(id) {
+  const v = parseFloat(String($(id).value).replace(/[^0-9.]/g, ""));
+  raw[id] = isNaN(v) ? 0 : v;
+}
+
+function calc() {
+  const cost = raw.cost, reduction = raw.reduction / 100, loans = raw.loans, licence = raw.licence;
+  const increase = raw.increase / 100, mortgage = raw.mortgage, fee = raw.fee / 100, rate = raw.rate / 100;
+
+  const c7 = Math.round(cost * reduction * 100) / 100;
+  const c9 = c7 * loans, c13 = c9, c15 = c13 - licence;
+  const c25 = loans * increase, c29 = mortgage * fee, c31 = mortgage * rate;
+  const c33 = c29 * c25, c34 = c31 * c25, c35 = c33 + c34;
+
+  $("c7").textContent = gbp(c7);
+  $("n7").textContent = "£" + String(cost);
+  $("c9").textContent = gbp(c9);
+  $("n9").textContent = `Formula: ${gbp(c7)} * ${grp(loans)}`;
+  $("c13").textContent = gbp(c13);
+  $("c15").textContent = gbp(c15);
+  $("n15").textContent = `Formula: ${short(c13)} - £${grp(licence)}`;
+  $("c17").textContent = licence > 0 ? Math.round(c15 / licence * 100) + "%" : "–";
+  $("c25").textContent = Number.isInteger(c25) ? String(c25) : grp(c25, 1);
+  $("l25").textContent = pct(raw.increase);
+  $("c29").textContent = gbp(c29);
+  $("l29").textContent = pct(raw.fee);
+  $("l30").textContent = $("l31").textContent = $("n31").textContent = pct(raw.rate);
+  $("c31").textContent = gbp(c31);
+  $("c33").textContent = gbp(c33);
+  $("c34").textContent = gbp(c34);
+  $("c35").textContent = gbp(c35);
+}
+
+function reset() {
+  Object.assign(raw, DEFAULTS);
+  Object.keys(DEFAULTS).forEach(show);
+  calc();
+}
+
+Object.keys(DEFAULTS).forEach(id => {
+  const el = $(id);
+  el.addEventListener("focus", () => { el.value = String(raw[id]); el.select(); });
+  el.addEventListener("input", () => { read(id); calc(); });
+  el.addEventListener("blur", () => { read(id); show(id); calc(); });
+});
+$("reset").addEventListener("click", reset);
+reset();
+</script>
+</body>
+</html>
